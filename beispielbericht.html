@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beispielbericht – Pathrova</title>
+<meta name="description" content="Ein echter Pathrova-Bericht mit fiktiven Dateien: zu langer Pfad, ungültiger Dateiname und der daraus entstehende Namenskonflikt. Mit Vorschlägen, die erst nach Bestätigung angewendet werden.">
+<link rel="canonical" href="https://minh.systems/Pathrova/beispielbericht.html">
+<link rel="icon" href="favicon.png"><link rel="stylesheet" href="style.css"><script src="lang.js"></script>
+<style>
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:18px}
+.steps>li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px 20px 18px}
+.steps>li h2{margin:0 0 6px;font-size:21px;display:flex;gap:10px;align-items:baseline}
+.steps>li h2::before{counter-increment:s;content:counter(s);background:var(--accent);color:var(--on);border-radius:50%;width:28px;height:28px;flex:none;display:inline-flex;align-items:center;justify-content:center;font-size:15px}
+.path{font-family:ui-monospace,Consolas,monospace;font-size:13.5px;word-break:break-all;color:var(--muted)}
+.tag{display:inline-block;font-size:13px;font-weight:600;border-radius:6px;padding:1px 8px;margin-right:6px}
+.err{background:#b3261e1a;color:#b3261e}.warn{background:#9a5b001a;color:#9a5b00}
+@media (prefers-color-scheme:dark){.err{color:#ff8a80}.warn{color:#ffc45c}}
+.scroll{overflow-x:auto}td.new{font-weight:600}
+.safe{border-left:4px solid var(--accent);padding:10px 14px;background:var(--surface);border-radius:0 10px 10px 0;margin:14px 0 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><a class="brand" href="./"><img src="img/icon.png" alt="">Pathrova</a>
+<div class="links"><a href="./"><span data-l="de">Zur App</span><span data-l="en">About the app</span></a><button class="lang" onclick="toggleLang()"><span data-l="de">EN</span><span data-l="en">DE</span></button></div></nav>
+
+<div class="doc">
+<h1><span data-l="de">Beispielbericht</span><span data-l="en">Sample report</span></h1>
+<p class="lead"><span data-l="de">So sieht ein Pathrova-Durchgang aus. Die Dateien sind erfunden, Bericht und Vorschläge hat die aktuelle Pathrova-Version erzeugt.</span><span data-l="en">This is what a Pathrova run looks like. The files are made up; the report and suggestions were produced by the current version of Pathrova.</span></p>
+<div class="cta"><a class="btn" data-l="de" href="bericht/pathrova-sample-report-de.pdf">PDF-Bericht ansehen (Deutsch)</a><a class="btn" data-l="en" href="bericht/pathrova-sample-report-en.pdf">View PDF report (English)</a><a class="btn alt" data-l="de" href="bericht/pathrova-sample-report-en.pdf">English version</a><a class="btn alt" data-l="en" href="bericht/pathrova-sample-report-de.pdf">German version</a></div>
+<p class="note"><span data-l="de">Ohne Anmeldung, ohne Download der App.</span><span data-l="en">No sign-in, no app download needed.</span></p>
+</div>
+
+<section><div class="doc">
+<ol class="steps">
+<li><h2><span data-l="de">Pathrova prüft den Ordner</span><span data-l="en">Pathrova checks the folder</span></h2>
+<p data-l="de">Ziel: SharePoint-Bibliothek „Freigegebene Dokumente“, synchronisiert nach <span class="path">C:\Users\Alex\OneDrive - Firma</span>. Gelesen wird nur, geändert wird nichts.</p>
+<p data-l="en">Target: the SharePoint library “Shared Documents”, synced to <span class="path">C:\Users\Alex\OneDrive - Company</span>. Pathrova only reads; nothing is changed.</p></li>
+
+<li><h2><span data-l="de">Gefunden</span><span data-l="en">Found</span></h2>
+<p><span class="tag err" data-l="de">Fehler</span><span class="tag err" data-l="en">Error</span><b data-l="de">Pfad zu lang:</b><b data-l="en">Path too long:</b> <span data-l="de">453 von 400 Zeichen in der Cloud.</span><span data-l="en">473 of 400 characters in the cloud.</span></p>
+<p class="path" data-l="de">\\fileserver\daten\Projekte 2026\Kunde Müller &amp; Söhne – Neubau Verwaltungsgebäude\Planungsunterlagen und Genehmigungen der Baubehörde\Überarbeitete Zeichnungen nach dem zweiten Ortstermin mit dem Statiker\Endfassungen freigegeben von Bauherr und Brandschutzgutachter\Grundriss Erdgeschoss – Revision 7 – vom Bauherrn freigegeben.pdf</p>
+<p class="path" data-l="en">\\fileserver\data\Projects 2026\Customer Smith &amp; Partners – new administration building\Planning documents and approvals from the building authority\Revised drawings after the second site inspection with the structural engineer\Final versions approved by the client and the fire safety consultant\Ground floor plan – revision 7 – approved by the client.pdf</p>
+<p><span class="tag warn" data-l="de">Warnung</span><span class="tag warn" data-l="en">Warning</span><b data-l="de">Ungültiger Dateiname (Punkt am Ende):</b><b data-l="en">Invalid file name (trailing dot):</b> <span class="path" data-l="de">\\fileserver\daten\Buchhaltung\Angebot Lieferant.pdf.</span><span class="path" data-l="en">\\fileserver\data\Accounting\Supplier quote.pdf.</span><br><span data-l="de">Windows und SharePoint entfernen den Punkt. Im selben Ordner liegt aber schon „Angebot Lieferant.pdf“.</span><span data-l="en">Windows and SharePoint strip the dot. But “Supplier quote.pdf” already exists in the same folder.</span></p>
+<p class="note"><span data-l="de">Dazu zwei Hinweise: der Ordnerpfad ist zu lang für Office (278 von 256), und „&amp;“ im Ordnernamen stört ältere Office-Versionen.</span><span data-l="en">Plus two notes: the folder path is too long for Office (311 of 256), and “&amp;” in a folder name trips up older Office versions.</span></p></li>
+
+<li><h2><span data-l="de">Vorgeschlagen</span><span data-l="en">Suggested</span></h2>
+<div class="scroll"><table>
+<tr><th data-l="de">Vorher</th><th data-l="en">Before</th><th data-l="de">Vorschlag</th><th data-l="en">Suggestion</th></tr>
+<tr><td data-l="de">Grundriss Erdgeschoss – Revision 7 – vom Bauherrn freigegeben.pdf</td><td data-l="en">Ground floor plan – revision 7 – approved by the client.pdf</td><td class="new" data-l="de">Grundriss Erdgeschoss-Revision 7.pdf</td><td class="new" data-l="en">Ground floor.pdf</td></tr>
+<tr><td data-l="de">Angebot Lieferant.pdf.</td><td data-l="en">Supplier quote.pdf.</td><td class="new" data-l="de">Angebot Lieferant (2).pdf</td><td class="new" data-l="en">Supplier quote (2).pdf</td></tr>
+</table></div>
+<p data-l="de">Der Dateiname wird nur so weit gekürzt, bis der Pfad passt. Ordnernamen bleiben unverändert. Beim zweiten Eintrag wäre „Angebot Lieferant.pdf“ ein <b>Namenskonflikt</b> mit der vorhandenen Datei. Pathrova erkennt das und schlägt „(2)“ vor, damit nichts überschrieben wird.</p>
+<p data-l="en">The file name is shortened only as far as needed for the path to fit; folder names stay as they are. For the second entry, “Supplier quote.pdf” would <b>clash</b> with the existing file. Pathrova spots this and suggests “(2)”, so nothing is overwritten.</p></li>
+
+<li><h2><span data-l="de">Du entscheidest</span><span data-l="en">You decide</span></h2>
+<p data-l="de">Jeder Vorschlag lässt sich abwählen oder ändern. Umbenannt wird erst, wenn du in der Vorschau bestätigst. Danach lässt sich jede Änderung rückgängig machen.</p>
+<p data-l="en">You can untick or edit every suggestion. Nothing is renamed until you confirm in the preview, and every change can be undone afterwards.</p>
+<img class="shot" data-l="de" src="img/de-4-rename-preview.jpg" alt="Umbenennen mit Vorschau in Pathrova" loading="lazy">
+<img class="shot" data-l="en" src="img/en-4-rename-preview.jpg" alt="Rename preview in Pathrova" loading="lazy">
+<p class="safe"><span data-l="de">Bis zur Bestätigung bleibt jede Datei, wie sie ist.</span><span data-l="en">Until you confirm, every file stays exactly as it is.</span></p></li>
+</ol>
+</div></section>
+
+<section><div class="doc">
+<h2><span data-l="de">Mit deinen eigenen Ordnern ausprobieren</span><span data-l="en">Try it with your own folders</span></h2>
+<div class="cta"><a class="store-badge" data-l="de" href="https://apps.microsoft.com/detail/9NJN21Z01WPM?cid=pathrova-report-de&amp;mode=direct"><img src="https://get.microsoft.com/images/de%20dark.svg" width="200" alt="Jetzt im Microsoft Store erhältlich"></a><a class="store-badge" data-l="en" href="https://apps.microsoft.com/detail/9NJN21Z01WPM?cid=pathrova-report-en&amp;mode=direct"><img src="https://get.microsoft.com/images/en-us%20dark.svg" width="200" alt="Get it from Microsoft"></a></div>
+<p class="note"><span data-l="de">7 Tage kostenlos testen, danach Einmalkauf.</span><span data-l="en">7-day free trial, then a one-time purchase.</span></p>
+<p class="note"><span data-l="de">Pathrova prüft nach den veröffentlichten Regeln von Microsoft. Es garantiert nicht, dass eine Migration gelingt; Einstellungen deiner Organisation können abweichen.</span><span data-l="en">Pathrova checks against Microsoft's published rules. It does not guarantee a successful migration; your organization's settings may differ.</span></p>
+</div></section>
+</div>
+<footer><div class="wrap"><a href="./">Pathrova</a><a href="privacy.html"><span data-l="de">Datenschutz</span><span data-l="en">Privacy</span></a><a href="https://minh.systems/impressum/"><span data-l="de">Impressum</span><span data-l="en">Legal notice</span></a><span>© 2026 Minh Nguyen Studios</span></div></footer>
+</body>
+</html>
